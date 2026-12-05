@@ -1,4 +1,20 @@
 ## Releases
+### v2.5 - NixOS 26.11
+- Upgrade to NixOS v26.11 (framework and WSL)
+    - Update packages
+    - Upgrade home-manager to 26.11
+- Add WSL support (NixOS-WSL)
+    - Integrate with Docker Desktop
+    - Install gh CLI
+- Add Claude Code (claude-code-nix) and Antigravity CLI (agy) on every host
+    - Manage Claude Code settings.json from this repo
+    - Package claude-statusline and agy-statusline
+- Add Rex support
+    - `rex` wrapper for the Windows Rex CLI on WSL
+    - Rex skill and SessionStart hook for Claude Code
+    - Track Rex config: tmux keybindings ported to init.lua
+- Fix fish keybinding filename
+
 ### v2.4 - NixOS 25.05
 - Upgrade to NixOS v25.05
     - Update packages
