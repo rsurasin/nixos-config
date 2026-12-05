@@ -43,8 +43,8 @@
 
       pkgs-unstable.tree-sitter # Parser Generator Tool
       pkgs-unstable.nodejs # JS runtime environment
-      inputs.claude-code.packages.${pkgs.system}.claude-code # Claude AI Agent; Using native installer
-      inputs.antigravity.packages.${pkgs.system}.antigravity-cli # Google Antigravity CLI (agy)
+      inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.claude-code # Claude AI Agent; Using native installer
+      inputs.antigravity.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli # Google Antigravity CLI (agy)
 
       # Utilities
       btop # System Monitoring
@@ -55,7 +55,7 @@
       lua-language-server
       typescript-language-server
       vscode-langservers-extracted # eslint, html, css, & json
-      dockerfile-language-server-nodejs
+      dockerfile-language-server
       yaml-language-server
       gopls
       nil # lsp for nix
