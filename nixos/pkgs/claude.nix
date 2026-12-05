@@ -25,5 +25,12 @@ in
   # independent stub (it runs `rex __internal skill` for the real guide), so a
   # read-only copy is fine. Drop this and run `rex skill setup` once Rex has a
   # Linux client.
+  #
+  # Its SessionStart hook is in settings.json (JSON has no comments, so it is
+  # documented here). WORKAROUND: `rex skill setup` writes it as a bare `rex`
+  # command; ours is wrapped in `if command -v rex …` so hosts without Rex
+  # (framework) skip it silently instead of erroring at every session start.
+  # `rex skill status` may report the hook as changed because of this. Restore
+  # the stock hook once every host has a Rex client.
   home.file.".claude/skills/rex/SKILL.md".source = ../../home/config/claude/skills/rex/SKILL.md;
 }

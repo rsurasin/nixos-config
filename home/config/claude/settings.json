@@ -30,5 +30,18 @@
   "autoCompactEnabled": true,
   "idleCompaction": true,
   "remoteControlAtStartup": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if command -v rex >/dev/null 2>&1; then exec rex __internal session-start --agent claude --feature-session-naming=false; fi",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
 }
