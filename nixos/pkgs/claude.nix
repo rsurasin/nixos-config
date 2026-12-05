@@ -17,4 +17,13 @@ in
 
   home.file.".claude/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${repoDir}/home/config/claude/settings.json";
+
+  # Rex (Superlogical's terminal multiplexer) skill for Claude Code.
+  # WORKAROUND: normally `rex skill setup` installs this, but on WSL the CLI is
+  # the Windows rex.exe, which writes to the Windows ~\.claude instead of this
+  # one, and on Linux hosts Rex has no client yet. The file is a version-
+  # independent stub (it runs `rex __internal skill` for the real guide), so a
+  # read-only copy is fine. Drop this and run `rex skill setup` once Rex has a
+  # Linux client.
+  home.file.".claude/skills/rex/SKILL.md".source = ../../home/config/claude/skills/rex/SKILL.md;
 }
