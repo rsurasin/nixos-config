@@ -27,6 +27,7 @@ in
 {
   imports = [
     ../pkgs/claude.nix # Claude Code extras (statusline)
+    ../pkgs/antigravity.nix # Antigravity CLI extras (statusline)
   ];
 
   home = {

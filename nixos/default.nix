@@ -6,5 +6,6 @@
     ./pkgs/bat.nix
     ./pkgs/firefox.nix
     ./pkgs/claude.nix
+    ./pkgs/antigravity.nix
   ];
 }
