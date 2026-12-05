@@ -18,6 +18,10 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     claude-code.url = "github:sadjow/claude-code-nix";
+    antigravity = {
+      url = "github:Hy4ri/antigravity-flake";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
     # WSL support
     # WSL-specific nixpkgs (25.11 for WSL compatibility)
     nixpkgs-wsl.url = "github:nixos/nixpkgs/nixos-25.11";

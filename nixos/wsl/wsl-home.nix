@@ -40,6 +40,7 @@
       pkgs-unstable.tree-sitter # Parser Generator Tool
       pkgs-unstable.nodejs # JS runtime environment
       inputs.claude-code.packages.${pkgs.system}.claude-code # Claude AI Agent; Using native installer
+      inputs.antigravity.packages.${pkgs.system}.antigravity-cli # Google Antigravity CLI (agy)
 
       # Utilities
       btop # System Monitoring
