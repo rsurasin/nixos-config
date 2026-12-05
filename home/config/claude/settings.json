@@ -37,7 +37,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "if command -v rex >/dev/null 2>&1; then exec rex __internal session-start --agent claude --feature-session-naming=false; fi",
+            "command": "if command -v rex >/dev/null 2>&1; then exec rex __internal session-start --agent claude --feature-session-naming=false; else echo '{\"systemMessage\": \"rex is not installed on this host: skipped the Rex SessionStart hook, and the rex skill will not work.\"}'; fi",
             "timeout": 5
           }
         ]

@@ -29,7 +29,9 @@ in
   # Its SessionStart hook is in settings.json (JSON has no comments, so it is
   # documented here). WORKAROUND: `rex skill setup` writes it as a bare `rex`
   # command; ours is wrapped in `if command -v rex …` so hosts without Rex
-  # (framework) skip it silently instead of erroring at every session start.
+  # (framework) skip it instead of erroring at every session start. They print
+  # a {"systemMessage": …} JSON warning instead, which Claude Code shows to the
+  # user (plain SessionStart stdout would only go into Claude's context).
   # `rex skill status` may report the hook as changed because of this. Restore
   # the stock hook once every host has a Rex client.
   home.file.".claude/skills/rex/SKILL.md".source = ../../home/config/claude/skills/rex/SKILL.md;
