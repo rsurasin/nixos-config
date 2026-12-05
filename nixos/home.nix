@@ -9,6 +9,7 @@
 
     # Consistent Cursor
     pointerCursor = {
+      enable = true;
       name = "Adwaita";
       package = pkgs.adwaita-icon-theme;
       size = 32;
@@ -66,7 +67,7 @@
       lua-language-server
       typescript-language-server
       vscode-langservers-extracted        # eslint, html, css, & json
-      dockerfile-language-server-nodejs
+      dockerfile-language-server
       yaml-language-server
       gopls
       nil # lsp for nix
@@ -77,7 +78,7 @@
       roboto
 
       # Applications
-      bitwarden           # Password Manager
+      bitwarden-desktop   # Password Manager
       discord             # Messenging App
       spotify             # Music
       signal-desktop      # Messenging App

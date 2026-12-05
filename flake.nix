@@ -2,10 +2,10 @@
   description = "Rahul's NixOS config";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     home-manager = {
-      url = "github:nix-community/home-manager/release-25.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
@@ -95,7 +95,7 @@
     in
     {
       nixosConfigurations = {
-        # Framework laptop with newer NixOS (25.05)
+        # Framework laptop with NixOS (26.11)
         framework = lib.nixosSystem {
           inherit system;
           specialArgs = {
