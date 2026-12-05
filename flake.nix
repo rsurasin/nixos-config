@@ -27,10 +27,10 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     # WSL support
-    # WSL-specific nixpkgs (25.11 for WSL compatibility)
-    nixpkgs-wsl.url = "github:nixos/nixpkgs/nixos-25.11";
+    # WSL-specific nixpkgs (26.11)
+    nixpkgs-wsl.url = "github:nixos/nixpkgs/nixos-26.11";
     home-manager-wsl = {
-      url = "github:nix-community/home-manager/release-25.11";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs-wsl";
     };
     nixos-wsl = {
@@ -139,7 +139,7 @@
             # Pass flake vars to external config files
             inherit user;
             inherit inputs;
-            pkgs-unstable = pkgs-unstable-wsl; # Use unstable packages compatible with 24.11
+            pkgs-unstable = pkgs-unstable-wsl;
           };
           modules = [
             nixos-wsl.nixosModules.default

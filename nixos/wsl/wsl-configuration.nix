@@ -84,7 +84,6 @@
     wget
     git
     xdg-utils
-    wslu # WSL utilities
   ];
 
   # Integrate with Docker Desktop on Windows

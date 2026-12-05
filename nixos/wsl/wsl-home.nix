@@ -60,9 +60,6 @@
       gopls
       nil # lsp for nix
       # TODO: Package graphql-language-service-cli
-
-      # WSL Utilities
-      wslu
     ];
   };
 
