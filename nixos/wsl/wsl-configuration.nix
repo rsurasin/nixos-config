@@ -90,6 +90,10 @@
   # Integrate with Docker Desktop on Windows
   wsl.docker-desktop.enable = true;
 
+  # Run unpatched dynamic binaries (e.g. the remote server that the Windows
+  # Antigravity / VS Code desktop apps install into WSL)
+  programs.nix-ld.enable = true;
+
   # Enable systemd user services
   services.dbus.enable = true;
 
