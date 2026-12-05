@@ -8,6 +8,22 @@
   ...
 }:
 
+let
+  # WORKAROUND: Rex (Superlogical's terminal multiplexer) ships its CLI only as a
+  # Windows binary; on Linux it is a gated, server-only beta, so there is nothing
+  # to package yet. WSL interop can run rex.exe, which talks to the Windows Rex
+  # server over its named pipe (REX_BLOCK reaches WSL via WSLENV, set by Rex).
+  # interop.appendWindowsPath is off, so expose just this one binary as `rex`.
+  # Replace with a native package once Rex supports Linux clients.
+  rexExe = "/mnt/c/Users/rsura/AppData/Local/Superlogical/Rex/rex.exe";
+  rex = pkgs.writeShellScriptBin "rex" ''
+    if [ ! -x "${rexExe}" ]; then
+      echo "rex: Windows Rex CLI not found at ${rexExe}" >&2
+      exit 127
+    fi
+    exec "${rexExe}" "$@"
+  '';
+in
 {
   imports = [
     ../pkgs/claude.nix # Claude Code extras (statusline)
@@ -45,6 +61,7 @@
       pkgs-unstable.nodejs # JS runtime environment
       inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.claude-code # Claude AI Agent; Using native installer
       inputs.antigravity.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli # Google Antigravity CLI (agy)
+      rex # Rex multiplexer CLI (wraps the Windows rex.exe, see above)
 
       # Utilities
       btop # System Monitoring
