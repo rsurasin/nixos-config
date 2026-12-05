@@ -1,4 +1,4 @@
-{ config, lib, pkgs, pkgs-unstable, user, ... }:
+{ config, lib, pkgs, pkgs-unstable, user, inputs, ... }:
 
 {
   home = {
@@ -40,7 +40,8 @@
 
       pkgs-unstable.tree-sitter    # Parser Generator Tool
       pkgs-unstable.nodejs         # JS runtime environment
-      pkgs-unstable.claude-code    # Claude AI Agent
+      inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.claude-code         # Claude AI Agent; Using native installer
+      inputs.antigravity.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli     # Google Antigravity CLI (agy)
 
       # Utilities
       brightnessctl       # Control device brightness
