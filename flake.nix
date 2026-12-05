@@ -22,6 +22,17 @@
       url = "github:rsurasin/claude-statusline";
       flake = false; # Only the source is used; built in nixos/pkgs/claude-statusline.nix
     };
+    # WORKAROUND: agy-statusline is a SHA-256 git repo, which Nix can't fetch
+    # yet: `github:` rejects its 64-character commit hashes ("wrong length for
+    # hash algorithm 'sha1'") and `git+https:` fails with "mismatched
+    # algorithms: client sha1; server sha256". GitHub's archive tarball for a
+    # pinned commit works, so bump it by changing the hash in the URL and
+    # running `nix flake update agy-statusline`. Switch back to
+    # `github:rsurasin/agy-statusline` once Nix supports SHA-256 repos.
+    agy-statusline = {
+      url = "https://github.com/rsurasin/agy-statusline/archive/8283a1c6902987002ead34a549c0cec643e4df1f09908b96f5465936e2a25849.tar.gz";
+      flake = false; # Only the source is used; built in nixos/pkgs/agy-statusline.nix
+    };
     antigravity = {
       url = "github:Hy4ri/antigravity-flake";
       inputs.nixpkgs.follows = "nixpkgs-unstable";

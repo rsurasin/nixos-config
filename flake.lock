@@ -1,5 +1,18 @@
 {
   "nodes": {
+    "agy-statusline": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796507961,
+        "narHash": "sha256-KWrQcEN6kwMw+LhwCNGh58tcUoRwAGUKhKv8uTCcGNQ=",
+        "type": "tarball",
+        "url": "https://github.com/rsurasin/agy-statusline/archive/8283a1c6902987002ead34a549c0cec643e4df1f09908b96f5465936e2a25849.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://github.com/rsurasin/agy-statusline/archive/8283a1c6902987002ead34a549c0cec643e4df1f09908b96f5465936e2a25849.tar.gz"
+      }
+    },
     "antigravity": {
       "inputs": {
         "nixpkgs": [
@@ -680,6 +693,7 @@
     },
     "root": {
       "inputs": {
+        "agy-statusline": "agy-statusline",
         "antigravity": "antigravity",
         "claude-code": "claude-code",
         "claude-statusline": "claude-statusline",
