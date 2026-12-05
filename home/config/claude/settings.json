@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "defaultMode": "plan"
+  },
+  "model": "opus",
+  "statusLine": {
+    "type": "command",
+    "command": "claude-statusline"
+  },
+  "enabledPlugins": {
+    "claude-code-toolkit@rahul-claude-code-toolkit": true,
+    "cc-plugin-you-should-know@builtin": true
+  },
+  "extraKnownMarketplaces": {
+    "rahul-claude-code-toolkit": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/rsurasin/claude-code-toolkit.git"
+      }
+    }
+  },
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  },
+  "tui": "fullscreen",
+  "skipWorkflowUsageWarning": true,
+  "autoCompactEnabled": true,
+  "idleCompaction": true,
+  "remoteControlAtStartup": true,
+  "agentPushNotifEnabled": true
+}
