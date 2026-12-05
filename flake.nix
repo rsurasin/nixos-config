@@ -18,6 +18,10 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     claude-code.url = "github:sadjow/claude-code-nix";
+    claude-statusline = {
+      url = "github:rsurasin/claude-statusline";
+      flake = false; # Only the source is used; built in nixos/pkgs/claude-statusline.nix
+    };
     antigravity = {
       url = "github:Hy4ri/antigravity-flake";
       inputs.nixpkgs.follows = "nixpkgs-unstable";

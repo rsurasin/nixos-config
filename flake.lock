@@ -72,6 +72,22 @@
         "type": "github"
       }
     },
+    "claude-statusline": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1773465143,
+        "narHash": "sha256-yydZYh4UqsfMpOHPHHwVB4iz71qV0tHkIt2uZRXayQs=",
+        "owner": "rsurasin",
+        "repo": "claude-statusline",
+        "rev": "a2abfaff245ce6151a0d3520364ab59de74839bc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rsurasin",
+        "repo": "claude-statusline",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -666,6 +682,7 @@
       "inputs": {
         "antigravity": "antigravity",
         "claude-code": "claude-code",
+        "claude-statusline": "claude-statusline",
         "home-manager": "home-manager",
         "home-manager-wsl": "home-manager-wsl",
         "hyprland": "hyprland",

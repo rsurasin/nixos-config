@@ -9,6 +9,10 @@
 }:
 
 {
+  imports = [
+    ../pkgs/claude.nix # Claude Code extras (statusline)
+  ];
+
   home = {
     username = "${user}";
     homeDirectory = "/home/${user}";
