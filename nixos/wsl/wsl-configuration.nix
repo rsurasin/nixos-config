@@ -88,6 +88,12 @@
 
   # Integrate with Docker Desktop on Windows
   wsl.docker-desktop.enable = true;
+  # Docker Desktop runs `wsl.exe -e test -s .../backend.sock` (no shell, so no
+  # NixOS PATH) to wait for its backend socket. NixOS-WSL's docker-desktop
+  # module doesn't link `test` into /bin yet; merges with its extraBin list.
+  wsl.extraBin = [
+    { src = "${pkgs.coreutils}/bin/test"; }
+  ];
 
   # Run unpatched dynamic binaries (e.g. the remote server that the Windows
   # Antigravity / VS Code desktop apps install into WSL)
