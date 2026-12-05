@@ -1,4 +1,4 @@
-{ config, lib, pkgs, pkgs-unstable, user, ... }:
+{ config, lib, pkgs, pkgs-unstable, user, inputs, ... }:
 
 {
   home = {
@@ -9,6 +9,7 @@
 
     # Consistent Cursor
     pointerCursor = {
+      enable = true;
       name = "Adwaita";
       package = pkgs.adwaita-icon-theme;
       size = 32;
@@ -39,6 +40,8 @@
 
       pkgs-unstable.tree-sitter    # Parser Generator Tool
       pkgs-unstable.nodejs         # JS runtime environment
+      inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.claude-code         # Claude AI Agent; Using native installer
+      inputs.antigravity.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli     # Google Antigravity CLI (agy)
 
       # Utilities
       brightnessctl       # Control device brightness
@@ -65,7 +68,7 @@
       lua-language-server
       typescript-language-server
       vscode-langservers-extracted        # eslint, html, css, & json
-      dockerfile-language-server-nodejs
+      dockerfile-language-server
       yaml-language-server
       gopls
       nil # lsp for nix
@@ -76,7 +79,7 @@
       roboto
 
       # Applications
-      bitwarden           # Password Manager
+      bitwarden-desktop   # Password Manager
       discord             # Messenging App
       spotify             # Music
       signal-desktop      # Messenging App
@@ -125,7 +128,7 @@
   };
 
   # Fish config (functions)
-  home.file.".config/fish/functions/key-bindings.fish".source = ../home/config/fish/functions/key-bindings.fish;
+  home.file.".config/fish/functions/fzf_key_bindings.fish".source = ../home/config/fish/functions/fzf_key_bindings.fish;
 
   # Starship config
   home.file.".config/starship.toml".source = ../home/config/starship.toml;

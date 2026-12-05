@@ -4,6 +4,7 @@
   programs.firefox = {
     package = pkgs.firefox;
     enable = true;
+    configPath = ".mozilla/firefox"; # Keep existing profile location (legacy default)
     profiles = {
       default = {
         search = {

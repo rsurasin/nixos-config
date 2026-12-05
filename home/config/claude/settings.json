@@ -1,0 +1,47 @@
+{
+  "permissions": {
+    "defaultMode": "plan"
+  },
+  "model": "opus",
+  "statusLine": {
+    "type": "command",
+    "command": "claude-statusline"
+  },
+  "enabledPlugins": {
+    "claude-code-toolkit@rahul-claude-code-toolkit": true,
+    "cc-plugin-you-should-know@builtin": true
+  },
+  "extraKnownMarketplaces": {
+    "rahul-claude-code-toolkit": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/rsurasin/claude-code-toolkit.git"
+      }
+    }
+  },
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  },
+  "tui": "fullscreen",
+  "skipWorkflowUsageWarning": true,
+  "autoCompactEnabled": true,
+  "idleCompaction": true,
+  "remoteControlAtStartup": true,
+  "agentPushNotifEnabled": true,
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if command -v rex >/dev/null 2>&1; then exec rex __internal session-start --agent claude --feature-session-naming=false; else echo '{\"systemMessage\": \"rex is not installed on this host: skipped the Rex SessionStart hook, and the rex skill will not work.\"}'; fi",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

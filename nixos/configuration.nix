@@ -14,6 +14,12 @@
   nix = {
     package = pkgs.nixVersions.stable;
     extraOptions = "experimental-features = nix-command flakes";
+
+    # Claude Code binary cache
+    settings = {
+      substituters = [ "https://claude-code.cachix.org" ];
+      trusted-public-keys = [ "claude-code.cachix.org-1:YeXf2aNu7UTX8Vwrze0za1WEDS+4DuI2kVeWEE4fsRk=" ];
+    };
   };
 
   # Allow unfree packages
@@ -83,9 +89,6 @@
   services.xserver.enable = true;
 
   # Enable Wayland and Hyprland
-  services.xserver.displayManager.gdm = {
-    wayland = true;
-  };
   programs.hyprland = {
     enable = true;
     # Set the flake package
@@ -111,7 +114,7 @@
     #extraPackages = with inputs.hyprland.inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}; [
     extraPackages = with pkgs; [
       intel-media-driver
-      vaapiVdpau
+      libva-vdpau-driver
       libvdpau-va-gl
     ];
   };
@@ -147,9 +150,9 @@
   # Power Management - Framework Laptop
   services.tlp.enable = true;
   powerManagement.powertop.enable = true;
-  services.logind = {
-    lidSwitch = "suspend";
-    lidSwitchExternalPower = "lock";
+  services.logind.settings.Login = {
+    HandleLidSwitch = "suspend";
+    HandleLidSwitchExternalPower = "lock";
   };
 
   # Fingerprint - Framework Laptop
@@ -184,7 +187,7 @@
     pkgs-unstable.wayland-utils         # Display Info about Protocols
     pkgs-unstable.wayland-scanner       # Wayland Protocol
     pkgs-unstable.wayland-protocols     # Wayland Protocol Extensions
-    pkgs-unstable.glfw-wayland          # Managing Input
+    pkgs-unstable.glfw                  # Managing Input
     pkgs-unstable.wev                   # Wayland Event Viewer
     pkgs-unstable.wl-clipboard          # Copy/Paste Utilities
     pkgs-unstable.wlr-randr             # Output/Display Configuration Tool
