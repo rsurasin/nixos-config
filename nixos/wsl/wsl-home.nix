@@ -15,7 +15,7 @@ let
   # server over its named pipe (REX_BLOCK reaches WSL via WSLENV, set by Rex).
   # interop.appendWindowsPath is off, so expose just this one binary as `rex`.
   # Replace with a native package once Rex supports Linux clients.
-  rexExe = "/mnt/c/Users/rsura/AppData/Local/Superlogical/Rex/rex.exe";
+  rexExe = "/mnt/c/Users/rsura/AppData/Local/Superlogical/Rex/bin/rex.exe";
   rex = pkgs.writeShellScriptBin "rex" ''
     if [ ! -x "${rexExe}" ]; then
       echo "rex: Windows Rex CLI not found at ${rexExe}" >&2
