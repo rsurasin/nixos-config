@@ -1,5 +1,5 @@
 # Claude Code extras shared by every host (framework, WSL)
-{ config, pkgs-unstable, inputs, ... }:
+{ config, pkgs, pkgs-unstable, inputs, ... }:
 
 let
   # Built with unstable Go: go.mod requires Go >= 1.25.7
@@ -11,9 +11,19 @@ let
   # live checkout (not the Nix store) because Claude Code writes back to it
   # (/config, /model, plugin toggles); those edits show up as git diffs here.
   repoDir = "${config.home.homeDirectory}/Development/nixos-config";
+
+  # SessionStart hook for Rex (see below). writeShellApplication runs it with
+  # `set -euo pipefail`, so a failing `rex` still shows as a hook error.
+  rex-claude-session-start = pkgs.writeShellApplication {
+    name = "rex-claude-session-start";
+    text = builtins.readFile ../../home/config/claude/hooks/rex-session-start.sh;
+  };
 in
 {
-  home.packages = [ claude-statusline ];
+  home.packages = [
+    claude-statusline
+    rex-claude-session-start
+  ];
 
   home.file.".claude/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${repoDir}/home/config/claude/settings.json";
@@ -26,13 +36,14 @@ in
   # read-only copy is fine. Drop this and run `rex skill setup` once Rex has a
   # Linux client.
   #
-  # Its SessionStart hook is in settings.json (JSON has no comments, so it is
-  # documented here). WORKAROUND: `rex skill setup` writes it as a bare `rex`
-  # command; ours is wrapped in `if command -v rex …` so hosts without Rex
-  # (framework) skip it instead of erroring at every session start. They print
-  # a {"systemMessage": …} JSON warning instead, which Claude Code shows to the
-  # user (plain SessionStart stdout would only go into Claude's context).
-  # `rex skill status` may report the hook as changed because of this. Restore
-  # the stock hook once every host has a Rex client.
+  # Its SessionStart hook in settings.json (JSON has no comments, so it is
+  # documented here) runs rex-claude-session-start instead of the stock
+  # `rex __internal session-start` that `rex skill setup` writes, so
+  # `rex skill status` may report the hook as changed. The script:
+  # - WORKAROUND: on hosts without Rex (framework) prints a
+  #   {"systemMessage": …} warning, which Claude Code shows to the user
+  #   (plain SessionStart stdout would only go into Claude's context), instead
+  #   of erroring at every session start. Drop once every host has a Rex
+  #   client.
   home.file.".claude/skills/rex/SKILL.md".source = ../../home/config/claude/skills/rex/SKILL.md;
 }
