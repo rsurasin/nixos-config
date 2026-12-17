@@ -23,6 +23,50 @@ let
     fi
     exec "${rexExe}" "$@"
   '';
+
+  # Android: the emulator runs on Windows (Android Studio), where it gets the
+  # GPU and the hypervisor; adb, Expo and Claude run here. With mirrored
+  # networking WSL shares Windows' localhost, so this adb talks to the Windows
+  # adb server on 127.0.0.1:5037 (adb only checks the protocol version, 41, so
+  # the platform-tools releases need not match).
+  androidSdk =
+    (pkgs.androidenv.composeAndroidPackages {
+      includeEmulator = false;
+      includeSystemImages = false;
+      includeNDK = false;
+      platformVersions = [ ];
+      buildToolsVersions = [ ];
+      cmakeVersions = [ ];
+    }).androidsdk;
+
+  # interop.appendWindowsPath is off, so reach the Windows emulator by path.
+  # `avd` starts the given AVD (default Pixel_10_Pro) detached; `avd -list-avds`
+  # lists them.
+  emulatorExe = "/mnt/c/Users/rsura/AppData/Local/Android/Sdk/emulator/emulator.exe";
+  avd = pkgs.writeShellScriptBin "avd" ''
+    if [ ! -x "${emulatorExe}" ]; then
+      echo "avd: Windows Android emulator not found at ${emulatorExe}" >&2
+      exit 127
+    fi
+    case "''${1:-}" in
+      -*) exec "${emulatorExe}" "$@" ;;
+    esac
+    name="''${1:-Pixel_10_Pro}"
+    [ $# -gt 0 ] && shift
+    setsid "${emulatorExe}" -avd "$name" "$@" >/dev/null 2>&1 < /dev/null &
+    echo "avd: starting $name on Windows"
+  '';
+
+  # WORKAROUND: in mirrored networking Windows can't reach WSL through the
+  # host's own LAN IP (hostAddressLoopback is off), so the emulator can't load
+  # the exp://<LAN IP>:8081 URL Expo hands it. Inside the emulator 10.0.2.2 is
+  # Windows' 127.0.0.1, which mirrored mode forwards to Metro here. Drop this
+  # if .wslconfig gets `hostAddressLoopback=true` and plain
+  # `npx expo start` -> `a` loads in the emulator.
+  expoEmu = pkgs.writeShellScriptBin "expo-emu" ''
+    export REACT_NATIVE_PACKAGER_HOSTNAME=10.0.2.2
+    exec npx expo start --android "$@"
+  '';
 in
 {
   imports = [
@@ -35,6 +79,9 @@ in
     homeDirectory = "/home/${user}";
 
     stateVersion = "24.11"; # Don't touch
+
+    # Expo looks for adb under $ANDROID_HOME/platform-tools
+    sessionVariables.ANDROID_HOME = "${androidSdk}/libexec/android-sdk";
 
     packages = with pkgs; [
       # Dev Tools
@@ -63,6 +110,9 @@ in
       inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.claude-code # Claude AI Agent; Using native installer
       inputs.antigravity.packages.${pkgs.stdenv.hostPlatform.system}.antigravity-cli # Google Antigravity CLI (agy)
       rex # Rex multiplexer CLI (wraps the Windows rex.exe, see above)
+      androidSdk # adb & friends for Expo; talks to the Windows emulator (see above)
+      avd # Start a Windows Android emulator from WSL
+      expoEmu # `expo-emu`: Metro + open the app in the Windows emulator
 
       # Utilities
       btop # System Monitoring

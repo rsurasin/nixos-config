@@ -95,6 +95,7 @@
         inherit system;
         config = {
           allowUnfree = true;
+          android_sdk.accept_license = true; # androidenv platform-tools (adb) in wsl-home.nix
         };
       };
       pkgs-unstable-wsl = import nixpkgs-unstable {
