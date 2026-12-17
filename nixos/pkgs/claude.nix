@@ -45,5 +45,9 @@ in
   #   (plain SessionStart stdout would only go into Claude's context), instead
   #   of erroring at every session start. Drop once every host has a Rex
   #   client.
+  # - Keeps Rex's session naming off and tells Claude to name its own tab
+  #   instead (`rex window rename`), since agents sharing a session would
+  #   overwrite each other's session label. Rex has no option for this, so
+  #   keep it after restoring the stock hook.
   home.file.".claude/skills/rex/SKILL.md".source = ../../home/config/claude/skills/rex/SKILL.md;
 }
