@@ -49,5 +49,13 @@ in
   #   instead (`rex window rename`), since agents sharing a session would
   #   overwrite each other's session label. Rex has no option for this, so
   #   keep it after restoring the stock hook.
+  #
+  # Its UserPromptSubmit hook, also in settings.json, runs the stock
+  # `rex __internal prompt-submit`, which tells Claude which Rex app (desktop
+  # or iPhone) each prompt came from. Two changes from stock:
+  # - WORKAROUND: wrapped in `if command -v rex …` so hosts without Rex skip
+  #   it silently on every prompt. Drop once every host has a Rex client.
+  # - Passes --feature-session-naming=false, which stock leaves out (it
+  #   defaults to on), to match the SessionStart hook. Keep this.
   home.file.".claude/skills/rex/SKILL.md".source = ../../home/config/claude/skills/rex/SKILL.md;
 }
