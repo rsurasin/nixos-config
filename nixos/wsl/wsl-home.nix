@@ -179,6 +179,13 @@ in
     };
   };
 
+  # One ssh-agent per boot, as a systemd user service on
+  # $XDG_RUNTIME_DIR/ssh-agent; Home Manager sets SSH_AUTH_SOCK in fish and
+  # bash. The key isn't added at startup, since that would need the passphrase
+  # stored somewhere: ~/.ssh/config's AddKeysToAgent adds it on the first
+  # ssh/git push after boot, which asks for the passphrase once.
+  services.ssh-agent.enable = true;
+
   # Fish config (functions)
   home.file.".config/fish/functions/fzf_key_bindings.fish".source =
     ../../home/config/fish/functions/fzf_key_bindings.fish;
