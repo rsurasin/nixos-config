@@ -81,12 +81,13 @@ bind("[", "pane.copy_mode.enter")
 
 -- Leave plain Ctrl+letter keys to the terminal, as tmux does. On Windows
 -- Rex's defaults take them: Ctrl+D (EOF, nvim half-page), Ctrl+K (nvim
--- Navigator up), Ctrl+P/N (history), Ctrl+F, Ctrl+G, Ctrl+C/V (SIGINT, nvim
--- visual block) and Ctrl+[/] (Escape, nvim tag jump). Copy and paste stay on
--- Ctrl+Shift+C/V; the actions without a key here are in the command palette.
+-- Navigator up), Ctrl+P/N (history), Ctrl+F, Ctrl+G and Ctrl+C/V (SIGINT, nvim
+-- visual block). Copy and paste stay on Ctrl+Shift+C/V; the actions without a
+-- key here are in the command palette. Rex 1.0.2 moved its Ctrl+[/] defaults
+-- to Ctrl+Shift+[/], so Escape and nvim tag jump reach the terminal as is.
 for _, key in ipairs({
   "ctrl+d", "ctrl+k", "ctrl+p", "ctrl+n", "ctrl+f", "ctrl+g",
-  "ctrl+c", "ctrl+v", "ctrl+[", "ctrl+]",
+  "ctrl+c", "ctrl+v",
 }) do
   rex.unbind(key)
 end
