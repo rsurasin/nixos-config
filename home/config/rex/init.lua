@@ -143,17 +143,9 @@ rex.action{
 }
 rex.bind(prefix .. ">shift+/", "prefix_cheatsheet")
 
--- Restart WSL tabs as WSL. After a reboot Rex restores each tab but, with no
--- resume record, starts its own default shell (PowerShell) in it, not the
--- wsl.exe it ran; New Tab's default_shell = wsl (config.ini) doesn't apply.
--- Typing `wsl -d NixOS` in that PowerShell gives a WSL session whose input is
--- mangled on the way in (typed ssh passphrases fail, Ctrl+C echoes ¶). This
--- detect rule records wsl.exe while it runs, so a restart reruns it instead.
-rex.set("resume.trust.wsl", {
-  command = { "wsl.exe", "--cd", "~", "-e", "sh", "-c", rex.match.any },
-  detect  = true,
-})
-rex.set("resume.trust.wsl_nixos", {
-  command = { "wsl.exe", "-d", "NixOS" },
-  detect  = true,
-})
+-- No resume rule for wsl.exe. On restore Rex starts a tab's saved shell, and
+-- resumes a program by running it inside that shell: a wsl.exe rule in a tab
+-- whose shell is PowerShell runs `wsl.exe -d NixOS` inside PowerShell, which
+-- mangles typed input (ssh passphrases fail, Ctrl+C echoes ¶). Tabs opened with
+-- default_shell = wsl restore as WSL on their own, since Rex just restarts the
+-- shell, so replace a PowerShell tab with a new one rather than adding a rule.
