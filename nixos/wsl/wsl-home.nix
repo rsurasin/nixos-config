@@ -75,6 +75,8 @@ in
 
     # Expo looks for adb under $ANDROID_HOME/platform-tools
     sessionVariables.ANDROID_HOME = "${androidSdk}/libexec/android-sdk";
+    # Keep Maestro from sending usage analytics
+    sessionVariables.MAESTRO_CLI_NO_ANALYTICS = "1";
 
     packages = with pkgs; [
       # Dev Tools
@@ -105,6 +107,7 @@ in
       rex # Rex multiplexer CLI (wraps the Windows rex.exe, see above)
       androidSdk # adb & friends for Expo; talks to the Windows emulator (see above)
       avd # Start a Windows Android emulator from WSL
+      maestro # Mobile UI flows; `maestro mcp` lets Claude drive the emulator
 
       # Utilities
       btop # System Monitoring
