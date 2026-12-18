@@ -56,17 +56,10 @@ let
     setsid "${emulatorExe}" -avd "$name" "$@" >/dev/null 2>&1 < /dev/null &
     echo "avd: starting $name on Windows"
   '';
-
-  # WORKAROUND: in mirrored networking Windows can't reach WSL through the
-  # host's own LAN IP (hostAddressLoopback is off), so the emulator can't load
-  # the exp://<LAN IP>:8081 URL Expo hands it. Inside the emulator 10.0.2.2 is
-  # Windows' 127.0.0.1, which mirrored mode forwards to Metro here. Drop this
-  # if .wslconfig gets `hostAddressLoopback=true` and plain
-  # `npx expo start` -> `a` loads in the emulator.
-  expoEmu = pkgs.writeShellScriptBin "expo-emu" ''
-    export REACT_NATIVE_PACKAGER_HOSTNAME=10.0.2.2
-    exec npx expo start --android "$@"
-  '';
+  # The emulator is a Windows process, so it loads Expo's exp://<LAN IP>:8081
+  # URL through Windows' own LAN IP. In mirrored networking that only reaches
+  # Metro here with `hostAddressLoopback=true` under [experimental] in
+  # C:\Users\rsura\.wslconfig (set outside this repo).
 in
 {
   imports = [
@@ -112,7 +105,6 @@ in
       rex # Rex multiplexer CLI (wraps the Windows rex.exe, see above)
       androidSdk # adb & friends for Expo; talks to the Windows emulator (see above)
       avd # Start a Windows Android emulator from WSL
-      expoEmu # `expo-emu`: Metro + open the app in the Windows emulator
 
       # Utilities
       btop # System Monitoring
