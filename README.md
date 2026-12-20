@@ -66,6 +66,35 @@ and packages.
 5. `nixos-version`
 
 ---
+## Windows-side setup (WSL host)
+Not managed by this flake: the Rex server runs on Windows, outside the NixOS WSL guest.
+
+### Rex server over Tailscale
+One-time setup, from an admin shell on Windows:
+
+`rex server install -- --tailscale --tailscale-hostname desktop-rex`
+
+- Creates a Windows Service that starts the server at boot (delayed) with Tailscale on
+- Pair the iPhone with `rex server tailscale pair` (QR code of the server's tailnet address)
+- Re-running it is safe; it overwrites the service config
+- *IMPORTANT:* installing or restarting the server kills everything running in Rex panes
+
+### When the iPhone can't connect
+1. `rex server status`
+    - `tailscale: disabled` means the service died and Rex autostarted a plain server
+      without `--tailscale` (seen after a reboot on 2026-12-18)
+2. `rex server tailscale on --hostname desktop-rex`
+    - Turns Tailscale back on with the same node identity, no restart, no re-pairing
+    - Only lasts until that server stops
+3. To get the service back: `rex server stop`, then from an admin shell
+   `sc.exe start RexServer-<your-SID>` (kills all Rex panes)
+
+From WSL, Windows tools need absolute paths:
+
+- `/mnt/c/Windows/System32/sc.exe query state= all | grep -i -A4 rex` (service state)
+- `"/mnt/c/Program Files/Tailscale/tailscale.exe" status` (is `desktop-rex` online?)
+
+---
 ## Neovim keybindings
 `<leader>` key is `<space>`.
 
