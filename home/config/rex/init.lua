@@ -88,18 +88,13 @@ bind("shift+4", "Rename session", "session.rename")
 -- (v, V, y, /, n), like mode-keys vi.
 bind("[", "Copy mode (vi keys)", "pane.copy_mode.enter")
 
--- Leave plain Ctrl+letter keys to the terminal, as tmux does. On Windows
--- Rex's defaults take them: Ctrl+D (EOF, nvim half-page), Ctrl+K (nvim
--- Navigator up), Ctrl+P/N (history), Ctrl+F, Ctrl+G and Ctrl+C/V (SIGINT, nvim
--- visual block). Copy and paste stay on Ctrl+Shift+C/V; the actions without a
--- key here are in the command palette. Rex 1.0.2 moved its Ctrl+[/] defaults
--- to Ctrl+Shift+[/], so Escape and nvim tag jump reach the terminal as is.
-for _, key in ipairs({
-  "ctrl+d", "ctrl+k", "ctrl+p", "ctrl+n", "ctrl+f", "ctrl+g",
-  "ctrl+c", "ctrl+v",
-}) do
-  rex.unbind(key)
-end
+-- Leave plain Ctrl+letter keys to the terminal, as tmux does. As of Rex for
+-- Windows 0.1.1-preview.59, its own defaults use Alt or Ctrl+Shift instead,
+-- except Ctrl+C, which must reach the terminal as SIGINT. Copy and paste stay
+-- on Ctrl+Shift+C/V. Unbinding a key Rex no longer binds is a config warning.
+rex.unbind("ctrl+c")
+
+-- Prefix keys for the pane, find and folder actions
 bind("f", "Go to pane", "pane.go_to")
 bind("/", "Find in terminal", "client.find.open")
 bind("g", "Go to favorite folder", "client.favorite.goto")
