@@ -75,5 +75,22 @@
   "autoCompactEnabled": true,
   "idleCompaction": true,
   "remoteControlAtStartup": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "**Repository visibility**: github.com/rsurasin/nixos-config is PUBLIC",
+      "**Org-specific CLIs**: rex (terminal multiplexer CLI)"
+    ],
+    "allow": [
+      "$defaults",
+      "Bash(nix flake update:*) in ~/Development/nixos-config",
+      "Bash(nixos-rebuild build --flake .#*) in ~/Development/nixos-config"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(nixos-rebuild switch --flake .#*) in ~/Development/nixos-config",
+      "Bash(nix-channel --remove:*) in ~/Development/nixos-config"
+    ]
+  }
 }
