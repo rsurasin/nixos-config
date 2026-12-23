@@ -176,6 +176,7 @@ local plugins = {
       local ts_update = require('nvim-treesitter.install').update({ with_sync = true })
       ts_update()
     end,
+    init = function() require('plugin/treesitter-compat') end, -- WORKAROUND: Neovim 0.12+
     config = function() require('plugin/treesitter') end,
   },
   -- Text Objects
