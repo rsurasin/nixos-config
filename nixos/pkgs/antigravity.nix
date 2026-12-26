@@ -24,4 +24,10 @@ in
   # committing it.
   home.file.".gemini/antigravity-cli/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${repoDir}/home/config/agy/settings.json";
+
+  # agentic-loop-toolkit plugin (skills and agents), pinned in flake.lock
+  # instead of installed with `agy plugin install`. Claude Code installs its own
+  # copy from the marketplace in home/config/claude/settings.json, so update
+  # both together.
+  home.file.".gemini/config/plugins/agentic-loop-toolkit".source = inputs.agentic-loop-toolkit;
 }

@@ -33,6 +33,11 @@
       url = "https://github.com/rsurasin/agy-statusline/archive/8283a1c6902987002ead34a549c0cec643e4df1f09908b96f5465936e2a25849.tar.gz";
       flake = false; # Only the source is used; built in nixos/pkgs/agy-statusline.nix
     };
+    # agy plugin; bump with `nix flake update agentic-loop-toolkit`
+    agentic-loop-toolkit = {
+      url = "github:rsurasin/agentic-loop-toolkit";
+      flake = false; # Only the source is used; linked in nixos/pkgs/antigravity.nix
+    };
     antigravity = {
       url = "github:Hy4ri/antigravity-flake";
       inputs.nixpkgs.follows = "nixpkgs-unstable";

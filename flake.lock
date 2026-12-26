@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "agentic-loop-toolkit": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798314769,
+        "narHash": "sha256-a/79Bd5cSgZof5/kyDbIlbPAVBlwbFlKurcc7espntg=",
+        "owner": "rsurasin",
+        "repo": "agentic-loop-toolkit",
+        "rev": "93a4d981fd8897f709cf37d853332565183c38aa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rsurasin",
+        "repo": "agentic-loop-toolkit",
+        "type": "github"
+      }
+    },
     "agy-statusline": {
       "flake": false,
       "locked": {
@@ -743,6 +759,7 @@
     },
     "root": {
       "inputs": {
+        "agentic-loop-toolkit": "agentic-loop-toolkit",
         "agy-statusline": "agy-statusline",
         "antigravity": "antigravity",
         "claude-code": "claude-code",
