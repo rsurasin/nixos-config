@@ -48,6 +48,7 @@
     "command": "agy-statusline"
   },
   "trustedWorkspaces": [
-    "/home/rahul/Development/claude-statusline"
+    "/home/rahul/Development/claude-statusline",
+    "/home/rahul/Development/agy-statusline"
   ]
 }
