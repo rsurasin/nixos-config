@@ -21,6 +21,11 @@ let
       echo "rex: Windows Rex CLI not found at ${rexExe}" >&2
       exit 127
     fi
+    # agy runs commands on a terminal nobody types into, and rex.exe waits on it
+    # forever (tested with agy 1.6.2). Piped input still goes through.
+    if [ -n "''${ANTIGRAVITY_AGENT:-}" ] && [ -t 0 ]; then
+      exec < /dev/null
+    fi
     exec "${rexExe}" "$@"
   '';
 
