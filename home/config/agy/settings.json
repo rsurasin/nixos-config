@@ -1,0 +1,21 @@
+{
+  "model": "Gemini Neon (High)",
+  "permissions": {
+    "allow": [
+      "read_file(/nix/store)",
+      "read_file(/nix/var/nix/profiles)",
+      "read_file(/run/current-system)",
+      "read_file(/etc/static)",
+      "read_file(/etc/profiles)",
+      "read_file(/home/rahul/.local/state/nix/profiles)"
+    ]
+  },
+  "queuedMessages": "send-immediately",
+  "statusLine": {
+    "type": "command",
+    "command": "agy-statusline"
+  },
+  "trustedWorkspaces": [
+    "/home/rahul/Development/claude-statusline"
+  ]
+}

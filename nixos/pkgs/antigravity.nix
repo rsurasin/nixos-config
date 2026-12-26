@@ -1,5 +1,5 @@
 # Antigravity CLI (agy) extras shared by every host (framework, WSL)
-{ config, lib, pkgs, pkgs-unstable, inputs, ... }:
+{ config, pkgs-unstable, inputs, ... }:
 
 let
   # Built with unstable Go: go.mod requires Go >= 1.25.7
@@ -7,35 +7,21 @@ let
     src = inputs.agy-statusline;
   };
 
-  settings = "${config.home.homeDirectory}/.gemini/antigravity-cli/settings.json";
-  statusLine = builtins.toJSON {
-    type = "command";
-    command = "agy-statusline"; # found on PATH, like claude-statusline
-  };
+  # Where this repo is checked out on every host. settings.json is linked to the
+  # live checkout (not the Nix store) because agy writes back to it (/config,
+  # /model, permissions); those edits show up as git diffs here.
+  repoDir = "${config.home.homeDirectory}/Development/nixos-config";
 in
 {
   home.packages = [ agy-statusline ];
 
-  # WORKAROUND: settings.json can't be linked into this repo the way Claude
-  # Code's is (nixos/pkgs/claude.nix). agy rewrites the file every time it
-  # starts by replacing it, which turns a symlink back into a plain file
-  # (tested with agy 2026-12-05), and it keeps its own state there
-  # (trustedWorkspaces). So set only the statusLine key on each switch and
-  # leave the rest of the file to agy. Switch to a symlink if agy starts
-  # writing through links, or to a Nix-managed file if it moves its state
-  # elsewhere.
-  home.activation.agyStatusLine = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    settings=${lib.escapeShellArg settings}
-    sl=${lib.escapeShellArg statusLine}
-    jq=${pkgs.jq}/bin/jq
-    if [ ! -s "$settings" ]; then
-      run install -D -m 600 <($jq -n --argjson sl "$sl" '{statusLine: $sl}') "$settings"
-    elif ! $jq empty "$settings" 2> /dev/null; then
-      warnEcho "agy-statusline: $settings is not valid JSON; statusLine not set"
-    elif ! $jq -e --argjson sl "$sl" '.statusLine == $sl' "$settings" > /dev/null; then
-      # Read the whole file before install replaces it
-      new="$($jq --argjson sl "$sl" '.statusLine = $sl' "$settings")"
-      run install -m 600 <(printf '%s\n' "$new") "$settings"
-    fi
-  '';
+  # Needs agy >= 1.5.32: older versions replaced the link with a plain file on
+  # every start (tested with 1.6.2: starting leaves the file alone and saving
+  # writes through the link).
+  #
+  # agy also adds every folder you trust to trustedWorkspaces in this file.
+  # This repo is public, so check the diff for private project names before
+  # committing it.
+  home.file.".gemini/antigravity-cli/settings.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${repoDir}/home/config/agy/settings.json";
 }
