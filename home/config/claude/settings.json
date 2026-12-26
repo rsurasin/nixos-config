@@ -53,14 +53,14 @@
     "command": "claude-statusline"
   },
   "enabledPlugins": {
-    "claude-code-toolkit@rahul-claude-code-toolkit": true,
-    "cc-plugin-you-should-know@builtin": true
+    "cc-plugin-you-should-know@builtin": true,
+    "agentic-loop-toolkit@rahul-agentic-loop-toolkit": true
   },
   "extraKnownMarketplaces": {
-    "rahul-claude-code-toolkit": {
+    "rahul-agentic-loop-toolkit": {
       "source": {
         "source": "git",
-        "url": "https://github.com/rsurasin/claude-code-toolkit.git"
+        "url": "https://github.com/rsurasin/agentic-loop-toolkit.git"
       }
     }
   },
