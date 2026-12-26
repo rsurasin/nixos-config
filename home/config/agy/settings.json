@@ -7,7 +7,39 @@
       "read_file(/run/current-system)",
       "read_file(/etc/static)",
       "read_file(/etc/profiles)",
-      "read_file(/home/rahul/.local/state/nix/profiles)"
+      "read_file(/home/rahul/.local/state/nix/profiles)",
+      "command(nix flake update)",
+      "command(regex:nixos-rebuild build --flake [.]#.*)"
+    ],
+    "ask": [
+      "command(nixos-rebuild switch)",
+      "command(sudo nixos-rebuild switch)",
+      "command(nix-channel --remove)",
+      "command(sudo nix-channel --remove)"
+    ],
+    "deny": [
+      "command(gh pr merge)",
+      "command(regex:git push --force.*)",
+      "command(regex:git push -f)",
+      "command(regex:git push .+ --force.*)",
+      "command(regex:git push .+ -f)",
+      "command(regex:git push .+ .+ --force.*)",
+      "command(regex:git push .+ .+ -f)",
+      "command(regex:git push .+ .+ .+ --force.*)",
+      "command(regex:git push .+ .+ .+ -f)",
+      "command(regex:git push .+ .+ .+ .+ --force.*)",
+      "command(regex:git push .+ .+ .+ .+ -f)",
+      "command(git reset --hard)",
+      "command(regex:git clean -f.*)",
+      "command(git branch -D)",
+      "command(gh repo delete)",
+      "command(gh release delete)",
+      "command(gh api -X DELETE)",
+      "read_file(/home/rahul/.ssh)",
+      "read_file(/home/rahul/.gnupg)",
+      "read_file(/home/rahul/.aws)",
+      "read_file(/home/rahul/.config/gh/hosts.yml)",
+      "read_file(/home/rahul/.docker/config.json)"
     ]
   },
   "queuedMessages": "send-immediately",

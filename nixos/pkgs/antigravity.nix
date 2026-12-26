@@ -22,6 +22,17 @@ in
   # agy also adds every folder you trust to trustedWorkspaces in this file.
   # This repo is public, so check the diff for private project names before
   # committing it.
+  #
+  # Its permissions mirror home/config/claude/settings.json (autoMode's
+  # soft_deny is `ask` here); change both together. agy's rules work
+  # differently (tested with 1.6.2):
+  # - command(...) matches leading words. `regex:` matches word by word, so
+  #   `.+` is one argument, hence a `git push` rule per flag position (up to
+  #   four arguments before it). Backslashes don't work in patterns.
+  # - read_file(...) takes absolute paths and covers whole folders, but globs
+  #   and regex: are silently ignored, so Claude's *.pem and *.key rules have
+  #   no equivalent. It doesn't stop shell commands such as `cat` either.
+  # - Rules can't be limited to one repo, unlike Claude's autoMode ones.
   home.file.".gemini/antigravity-cli/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${repoDir}/home/config/agy/settings.json";
 
