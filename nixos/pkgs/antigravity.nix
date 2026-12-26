@@ -18,6 +18,25 @@ let
     runtimeInputs = [ pkgs.coreutils pkgs.jq ];
     text = builtins.readFile ../../home/config/agy/hooks/deny-secret-reads.sh;
   };
+
+  # Rex hooks (see below). `rex` itself comes from the host's PATH.
+  agy-rex-context = pkgs.writeShellApplication {
+    name = "agy-rex-context";
+    runtimeInputs = [
+      pkgs.coreutils
+      pkgs.jq
+      (pkgs.writeShellApplication {
+        name = "rex-session-start";
+        text = builtins.readFile ../../home/config/claude/hooks/rex-session-start.sh;
+      })
+    ];
+    text = builtins.readFile ../../home/config/agy/hooks/rex-context.sh;
+  };
+  rexHook = event: {
+    type = "command";
+    command = "${lib.getExe agy-rex-context} ${event}";
+    timeout = 5;
+  };
 in
 {
   home.packages = [ agy-statusline ];
@@ -60,7 +79,24 @@ in
         ];
       }
     ];
+
+    # Rex context, like Claude Code's hooks (nixos/pkgs/claude.nix): which pane
+    # agy runs in, how to name its tab, and which Rex app each prompt came from.
+    rex = {
+      SessionStart = [ (rexHook "session-start") ];
+      PreInvocation = [ (rexHook "prompt-submit") ];
+    };
   };
+
+  # Rex skill, the same stub as Claude Code's.
+  # WORKAROUND: `rex skill setup` doesn't support agy. Drop this and the rex
+  # hooks above once it does (and Rex has a Linux client, see claude.nix).
+  #
+  # On WSL `rex` runs the Windows rex.exe, which agy's sandbox hides, so the
+  # hook tells agy to run it outside the sandbox. settings.json allows only
+  # harmless rex commands: a plain `command(rex)` would let agy type anything
+  # into other panes and hosts, past the deny rules.
+  home.file.".gemini/config/skills/rex/SKILL.md".source = ../../home/config/claude/skills/rex/SKILL.md;
 
   # agentic-loop-toolkit plugin (skills and agents), pinned in flake.lock
   # instead of installed with `agy plugin install`. Claude Code installs its own

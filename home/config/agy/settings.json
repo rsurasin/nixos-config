@@ -9,7 +9,11 @@
       "read_file(/etc/profiles)",
       "read_file(/home/rahul/.local/state/nix/profiles)",
       "command(nix flake update)",
-      "command(regex:nixos-rebuild build --flake [.]#.*)"
+      "command(regex:nixos-rebuild build --flake [.]#.*)",
+      "command(rex __internal skill)",
+      "command(rex whoami)",
+      "command(rex window inspect)",
+      "command(rex window rename)"
     ],
     "ask": [
       "command(nixos-rebuild switch)",

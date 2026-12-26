@@ -1,4 +1,7 @@
-# Claude Code SessionStart hook for Rex: Rex's own context, plus per-tab naming.
+# SessionStart hook for Rex: Rex's own context, plus per-tab naming.
+# Takes the agent's name, claude by default. agy uses it too, through
+# home/config/agy/hooks/rex-context.sh.
+#
 # Packaged as `rex-claude-session-start` by nixos/pkgs/claude.nix, which
 # explains why it replaces the stock hook.
 
@@ -10,7 +13,7 @@ fi
 
 # Session naming stays off: the user names sessions, and every agent in a
 # session shares its label. Prints nothing outside a Rex pane.
-rex __internal session-start --agent claude --feature-session-naming=false
+rex __internal session-start --agent "${1:-claude}" --feature-session-naming=false
 
 # Outside a Rex pane there is no tab to name.
 [ -n "${REX_BLOCK:-}" ] || exit 0
