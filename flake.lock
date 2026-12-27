@@ -3,11 +3,11 @@
     "agentic-loop-toolkit": {
       "flake": false,
       "locked": {
-        "lastModified": 1798314769,
-        "narHash": "sha256-a/79Bd5cSgZof5/kyDbIlbPAVBlwbFlKurcc7espntg=",
+        "lastModified": 1798335900,
+        "narHash": "sha256-z7vTta0/sRUcRhdE4y40GfJpUHcHZDfq0H4ZOx7KWUc=",
         "owner": "rsurasin",
         "repo": "agentic-loop-toolkit",
-        "rev": "93a4d981fd8897f709cf37d853332565183c38aa",
+        "rev": "75ff318138236f969a5a05a0bcbbb0bdf83ef1fa",
         "type": "github"
       },
       "original": {
