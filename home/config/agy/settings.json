@@ -15,12 +15,6 @@
       "command(rex window inspect)",
       "command(rex window rename)"
     ],
-    "ask": [
-      "command(nixos-rebuild switch)",
-      "command(sudo nixos-rebuild switch)",
-      "command(nix-channel --remove)",
-      "command(sudo nix-channel --remove)"
-    ],
     "deny": [
       "command(gh pr merge)",
       "command(regex:git push --force.*)",
@@ -44,6 +38,12 @@
       "read_file(/home/rahul/.aws)",
       "read_file(/home/rahul/.config/gh/hosts.yml)",
       "read_file(/home/rahul/.docker/config.json)"
+    ],
+    "ask": [
+      "command(nixos-rebuild switch)",
+      "command(sudo nixos-rebuild switch)",
+      "command(nix-channel --remove)",
+      "command(sudo nix-channel --remove)"
     ]
   },
   "queuedMessages": "send-immediately",
@@ -53,6 +53,7 @@
   },
   "trustedWorkspaces": [
     "/home/rahul/Development/claude-statusline",
-    "/home/rahul/Development/agy-statusline"
+    "/home/rahul/Development/agy-statusline",
+    "/home/rahul/Development/nixos-config"
   ]
 }
