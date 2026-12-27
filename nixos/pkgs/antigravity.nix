@@ -103,4 +103,31 @@ in
   # copy from the marketplace in home/config/claude/settings.json, so update
   # both together.
   home.file.".gemini/config/plugins/agentic-loop-toolkit".source = inputs.agentic-loop-toolkit;
+
+  # Remote Control for every interactive session, so they show up in the
+  # Antigravity mobile app and on antigravity.google.com, like Claude Code's
+  # remoteControlAtStartup. agy (1.6.2) has no setting for this, only a flag.
+  # Subcommands, print mode and scripts run agy unchanged; `command agy` starts
+  # a session without it.
+  #
+  # Not done with `agy remote-control start` plus `sharedServer`: attached
+  # sessions run in the daemon's environment, so they lose REX_BLOCK (and the
+  # rex hooks above) and anything else set in the terminal, and the shared
+  # server resumes every interrupted conversation when it starts.
+  programs.fish.functions.agy = {
+    description = "Antigravity CLI with Remote Control on";
+    body = ''
+      set -l remote --remote-control
+      if not isatty stdin; or not isatty stdout
+          set remote
+      else if set -q argv[1]; and not string match -q -- '-*' $argv[1]
+          set remote # subcommand
+      else if contains -- agentview $argv; or contains -- server $argv
+          set remote # subcommand after global flags
+      else if string match -qr -- '^--?(p|print|prompt|hub|server|remote-agent|remote-control|h|help|version)(=|$)' $argv
+          set remote
+      end
+      command agy $remote $argv
+    '';
+  };
 }
