@@ -104,9 +104,11 @@ in
   # both together.
   home.file.".gemini/config/plugins/agentic-loop-toolkit".source = inputs.agentic-loop-toolkit;
 
-  # Remote Control for every interactive session, so they show up in the
-  # Antigravity mobile app and on antigravity.google.com, like Claude Code's
+  # Remote Control for every interactive session, like Claude Code's
   # remoteControlAtStartup. agy (1.6.2) has no setting for this, only a flag.
+  # Each session is its own device in the Antigravity mobile app, with a random
+  # name, and the app can show it as having no conversations. Workaround: run
+  # /remote-control in the session and open the link it prints on the phone.
   # Subcommands, print mode and scripts run agy unchanged; `command agy` starts
   # a session without it.
   #
