@@ -33,8 +33,10 @@ first try, as its own command, not chained with others."
     if command -v rex >/dev/null 2>&1 &&
       [ "$(jq -r '.invocationNum // 0' <<<"$payload")" = 0 ]; then
       context="$(rex __internal prompt-submit --agent agy --feature-session-naming=false <<<'{}')"
-      if [ -n "$context" ]; then
-        inject "$context"
+      label="$(rex-tab-label)"
+      if [ -n "$context$label" ]; then
+        inject "$context
+$label"
         exit 0
       fi
     fi

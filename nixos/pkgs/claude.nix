@@ -18,11 +18,19 @@ let
     name = "rex-claude-session-start";
     text = builtins.readFile ../../home/config/claude/hooks/rex-session-start.sh;
   };
+
+  # UserPromptSubmit hook for Rex (see below)
+  rex-tab-label = pkgs.writeShellApplication {
+    name = "rex-tab-label";
+    runtimeInputs = [ pkgs.jq ];
+    text = builtins.readFile ../../home/config/claude/hooks/rex-tab-label.sh;
+  };
 in
 {
   home.packages = [
     claude-statusline
     rex-claude-session-start
+    rex-tab-label
   ];
 
   home.file.".claude/settings.json".source =
@@ -57,5 +65,10 @@ in
   #   it silently on every prompt. Drop once every host has a Rex client.
   # - Passes --feature-session-naming=false, which stock leaves out (it
   #   defaults to on), to match the SessionStart hook. Keep this.
+  #
+  # A second UserPromptSubmit hook, rex-tab-label, adds the tab's current label
+  # to each prompt, so Claude notices when it no longer fits the task. Without
+  # Rex it prints nothing. The `command -v` check covers the time between
+  # editing settings.json (live) and the rebuild that installs the script.
   home.file.".claude/skills/rex/SKILL.md".source = ../../home/config/claude/skills/rex/SKILL.md;
 }

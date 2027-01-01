@@ -29,6 +29,11 @@ let
         name = "rex-session-start";
         text = builtins.readFile ../../home/config/claude/hooks/rex-session-start.sh;
       })
+      (pkgs.writeShellApplication {
+        name = "rex-tab-label";
+        runtimeInputs = [ pkgs.jq ];
+        text = builtins.readFile ../../home/config/claude/hooks/rex-tab-label.sh;
+      })
     ];
     text = builtins.readFile ../../home/config/agy/hooks/rex-context.sh;
   };
@@ -81,7 +86,8 @@ in
     ];
 
     # Rex context, like Claude Code's hooks (nixos/pkgs/claude.nix): which pane
-    # agy runs in, how to name its tab, and which Rex app each prompt came from.
+    # agy runs in, how to name its tab, the current label, and which Rex app each
+    # prompt came from.
     rex = {
       SessionStart = [ (rexHook "session-start") ];
       PreInvocation = [ (rexHook "prompt-submit") ];

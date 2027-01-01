@@ -43,6 +43,11 @@
             "type": "command",
             "command": "if command -v rex >/dev/null 2>&1; then exec rex __internal prompt-submit --agent claude --feature-session-naming=false; fi",
             "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "if command -v rex-tab-label >/dev/null 2>&1; then exec rex-tab-label; fi",
+            "timeout": 5
           }
         ]
       }
