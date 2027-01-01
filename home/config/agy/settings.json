@@ -1,5 +1,5 @@
 {
-  "model": "Gemini Neon (High)",
+  "model": "Gemini Neon (XHigh)",
   "permissions": {
     "allow": [
       "read_file(/nix/store)",
